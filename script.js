@@ -1,64 +1,36 @@
-/*
-  إعدادات الموقع:
-  - غيّر repository إذا نقلت المشروع إلى مستودع آخر.
-  - يتم جلب أحدث إصدار منشور تلقائياً من GitHub Releases.
-  - عند تعذّر الاتصال بـ GitHub، يستخدم الموقع الإصدار والرابط الاحتياطيين أدناه.
-*/
-const PLAYNEX_CONFIG = {
+// إعدادات PLAYNEX LIVE — لا حاجة لتعديل التطبيق نفسه.
+const CONFIG = {
   repository: "ahmedwjhs-tech/p",
-  fallbackVersion: "1.1.0",
-  releasesPage: "https://github.com/ahmedwjhs-tech/p/releases",
-  fallbackDownloadUrl: "https://github.com/ahmedwjhs-tech/p/releases"
+  fallbackVersion: "1.1.0"
 };
-
-const $ = (id) => document.getElementById(id);
-$("year").textContent = new Date().getFullYear();
-
-function cleanText(value, maxLength = 1800) {
-  return String(value || "").replace(/<[^>]*>/g, "").trim().slice(0, maxLength);
-}
-
-function showFallback() {
-  $("android-version").textContent = PLAYNEX_CONFIG.fallbackVersion;
-  $("hero-version").textContent = PLAYNEX_CONFIG.fallbackVersion;
-  $("update-version").textContent = "v" + PLAYNEX_CONFIG.fallbackVersion;
-  $("update-title").textContent = "PLAYNEX LIVE v" + PLAYNEX_CONFIG.fallbackVersion;
-  $("android-download").href = PLAYNEX_CONFIG.fallbackDownloadUrl;
-  $("update-link").href = PLAYNEX_CONFIG.releasesPage;
-  $("sync-message").textContent = "تعذّر جلب بيانات GitHub الآن؛ يظهر الإصدار الاحتياطي المحدد في إعدادات الموقع.";
-}
-
-async function loadLatestRelease() {
-  showFallback();
-  const api = `https://api.github.com/repos/${PLAYNEX_CONFIG.repository}/releases/latest`;
-  try {
-    const response = await fetch(api, {
-      headers: { "Accept": "application/vnd.github+json" },
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error("GitHub API response: " + response.status);
-    const release = await response.json();
-    const version = cleanText(release.tag_name || release.name || PLAYNEX_CONFIG.fallbackVersion, 80);
-    const releaseUrl = release.html_url || PLAYNEX_CONFIG.releasesPage;
-    const notes = cleanText(release.body, 1800) || "لا توجد ملاحظات مضافة لهذا الإصدار.";
-    const date = release.published_at
-      ? new Intl.DateTimeFormat("ar", { year: "numeric", month: "long", day: "numeric" }).format(new Date(release.published_at))
-      : "";
-
-    $("android-version").textContent = version;
-    $("hero-version").textContent = version;
-    $("update-version").textContent = version.startsWith("v") ? version : "v" + version;
-    $("update-title").textContent = cleanText(release.name || ("PLAYNEX LIVE " + version), 120);
-    $("update-notes").textContent = notes;
-    $("update-date").textContent = date;
-    $("release-date").textContent = date ? "• " + date : "";
-    $("android-download").href = releaseUrl;
-    $("update-link").href = releaseUrl;
-    $("sync-message").textContent = "تم تحديث معلومات الإصدار من GitHub Releases.";
-    $("release-status").textContent = "يفتح صفحة الإصدار الرسمي وملفات التنزيل على GitHub.";
-  } catch (error) {
-    $("release-status").textContent = "رابط الإصدارات الرسمي على GitHub.";
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+async function prepareDownload(){
+  const button=$('download');
+  try{
+    const response=await fetch(`https://api.github.com/repos/${CONFIG.repository}/releases/latest`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(!response.ok) throw new Error('تعذر الوصول إلى GitHub Releases');
+    const release=await response.json();
+    const assets=Array.isArray(release.assets)?release.assets:[];
+    const apk=assets.find(a=>a.name.toLowerCase()==='base.apk') || assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
+    $('version').textContent=(release.tag_name||release.name||CONFIG.fallbackVersion).replace(/^v/i,'');
+    if(!apk || !apk.browser_download_url) throw new Error('لم يتم العثور على ملف APK ضمن ملفات آخر إصدار.');
+    button.href=apk.browser_download_url;
+    button.setAttribute('download',apk.name);
+    button.classList.remove('disabled');
+    button.removeAttribute('aria-disabled');
+    $('download-label').textContent='تحميل التطبيق الآن';
+    $('download-sub').textContent=apk.name+' — تنزيل مباشر';
+    $('status').textContent='تم العثور على ملف التطبيق الرسمي. اضغط للبدء بالتنزيل.';
+    button.addEventListener('click',e=>{if(button.classList.contains('disabled'))e.preventDefault();});
+  }catch(error){
+    $('version').textContent=CONFIG.fallbackVersion;
+    $('download-label').textContent='ملف التحميل غير متاح حالياً';
+    $('download-sub').textContent='تحقق من إضافة base.apk أو ملف APK إلى أحدث Release';
+    $('status').textContent=error.message+' — لم نضع رابطاً تخمينياً.';
+    button.classList.add('disabled');
+    button.setAttribute('aria-disabled','true');
+    button.href='#';
   }
 }
-
-loadLatestRelease();
+prepareDownload();
