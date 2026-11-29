@@ -1,17 +1,86 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#070d19">
-<meta name="description" content="الموقع الرسمي لتحميل PLAYNEX LIVE"><title>PLAYNEX LIVE | تحميل التطبيق</title><link rel="stylesheet" href="styles.css">
-</head><body>
-<main class="phone-page">
-<header class="top"><div class="logo"><span class="mark"><i></i><i></i><i></i></span><span>PLAYNEX <b>LIVE</b></span></div><span class="official">الموقع الرسمي</span></header>
-<section class="hero"><div class="app-icon"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="play">▶</span></div><div class="live-pill"><i></i> PLAYNEX LIVE</div><h1>تجربتك تبدأ <em>من هنا</em></h1><p>حمّل التطبيق الآن واستمتع بتجربة PLAYNEX LIVE.</p>
-<div class="version"><span>أحدث إصدار</span><strong id="version">1.1.0</strong></div>
-<a class="download disabled" id="download" href="#" aria-disabled="true"><span class="download-icon">↓</span><span><b id="download-label">جارٍ التحقق من ملف APK</b><small id="download-sub">يتم البحث عن ملف base.apk في GitHub Releases</small></span><span class="arrow">←</span></a>
-<p class="download-hint" id="status" aria-live="polite">سيبدأ التحميل مباشرة عند توفر ملف APK.</p>
-</section>
-<section class="ios"><div class="ios-icon"></div><div class="ios-copy"><b>نسخة iPhone</b><small>نعمل على تجهيزها — قريباً</small></div><span class="soon">قريباً</span></section>
-<section class="features"><h2>مصمم لتجربة أسهل</h2><div class="feature"><span>✦</span><div><b>واجهة عصرية</b><small>تصميم أنيق وسهل الاستخدام</small></div></div><div class="feature"><span>↻</span><div><b>تحديثات مستمرة</b><small>أحدث إصدار من المصدر الرسمي</small></div></div><div class="feature"><span>✓</span><div><b>تحميل رسمي</b><small>ملفات التطبيق من GitHub Releases</small></div></div></section>
-<footer>© <span id="year"></span> PLAYNEX LIVE — جميع الحقوق محفوظة</footer>
-</main><script src="script.js"></script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1a">
+  <meta name="description" content="الموقع الرسمي لتطبيق PLAYNEX LIVE. حمّل نسخة أندرويد وتابع آخر التحديثات.">
+  <title>PLAYNEX LIVE — الموقع الرسمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="PLAYNEX LIVE الصفحة الرئيسية">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span class="brand-name">PLAYNEX <b>LIVE</b></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><a href="#features">المميزات</a><a href="#downloads">التحميل</a><a href="#updates">التحديثات</a></nav>
+    <a class="header-cta" href="#downloads">تحميل التطبيق <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> الموقع الرسمي للتطبيق</div>
+        <h1>عِش التجربة<br><span>بأسلوب PLAYNEX</span></h1>
+        <p class="hero-description">كل ما تحتاج معرفته عن PLAYNEX LIVE، وروابط التحميل الرسمية وآخر الإصدارات في مكان واحد.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#downloads">حمّل التطبيق <span>←</span></a><a class="text-link" href="#features">اكتشف المميزات <span>⌄</span></a></div>
+        <div class="hero-meta"><span class="pulse"></span> الإصدار الحالي <strong id="hero-version">1.1.0</strong><span class="meta-divider"></span> Android</div>
+      </div>
+      <div class="hero-art" aria-label="هوية PLAYNEX LIVE">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="app-emblem"><div class="emblem-glow"></div><div class="emblem-bars"><i></i><i></i><i></i><i></i><i></i></div><div class="emblem-play">▶</div><div class="emblem-caption">PLAYNEX <b>LIVE</b></div></div>
+        <span class="float-chip chip-top">LIVE <i></i></span><span class="float-chip chip-bottom">YOUR NEXT EXPERIENCE</span>
+      </div>
+    </section>
+
+    <section class="features section-wrap" id="features">
+      <div class="section-heading"><div><div class="eyebrow">لماذا PLAYNEX؟</div><h2>تجربة مصممة <span>لك</span></h2></div><p>واجهة واضحة وتجربة استخدام سلسة، مع سهولة الوصول إلى الإصدارات الجديدة.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">✦</div><h3>واجهة عصرية</h3><p>تصميم أنيق ومنظم يجعل الوصول إلى أقسام التطبيق أكثر سهولة.</p><b class="card-index">01</b></article>
+        <article class="feature-card"><div class="feature-icon">◈</div><h3>تحديثات مستمرة</h3><p>تابع آخر الإصدارات وملاحظات التحديث من صفحة الموقع الرسمية.</p><b class="card-index">02</b></article>
+        <article class="feature-card"><div class="feature-icon">↗</div><h3>تحميل رسمي</h3><p>انتقل إلى ملف التطبيق الرسمي المنشور ضمن GitHub Releases.</p><b class="card-index">03</b></article>
+      </div>
+    </section>
+
+    <section class="downloads section-wrap" id="downloads">
+      <div class="section-heading"><div><div class="eyebrow">احصل على التطبيق</div><h2>اختر <span>منصتك</span></h2></div><p>روابط التحميل والتوفر حسب المنصة.</p></div>
+      <div class="download-grid">
+        <article class="download-card android-card">
+          <div class="platform-top"><span class="platform-icon android-icon">A</span><span class="availability"><i></i> متاح الآن</span></div>
+          <div class="platform-label">ANDROID</div><h3>نسخة أندرويد</h3>
+          <p>حمّل أحدث ملف APK مباشرة من أحدث إصدار منشور في مستودع PLAYNEX LIVE الرسمي.</p>
+          <div class="version-line">الإصدار <strong id="android-version">1.1.0</strong><span id="release-date"></span></div>
+          <a class="button button-primary download-button disabled" id="android-download" href="#" aria-disabled="true"><span id="download-icon">↓</span><span id="download-label">جارٍ التحقق من ملف APK</span></a>
+          <small id="release-status" class="release-status" aria-live="polite">يتم البحث عن base.apk في أحدث GitHub Release.</small>
+        </article>
+        <article class="download-card ios-card">
+          <div class="platform-top"><span class="platform-icon apple-icon">●</span><span class="availability soon">قريباً</span></div>
+          <div class="platform-label">IOS</div><h3>نسخة آيفون</h3>
+          <p>نعمل على تجهيز معلومات توفر نسخة iPhone. تابع الموقع لمعرفة أي تحديث.</p>
+          <div class="version-line">حالة الإصدار <strong>قيد التجهيز</strong></div>
+          <button class="button button-disabled" type="button" disabled>قريباً <span>⌛</span></button>
+          <small class="release-status">سيتم الإعلان عن رابط التحميل عند توفره.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="updates section-wrap" id="updates">
+      <div class="section-heading"><div><div class="eyebrow">ابقَ على اطلاع</div><h2>آخر <span>التحديثات</span></h2></div><p>يتم جلب بيانات أحدث إصدار تلقائياً من GitHub عند زيارة الموقع.</p></div>
+      <div class="update-panel">
+        <div class="update-symbol">↻</div>
+        <div class="update-content"><div class="update-topline"><span class="update-tag" id="update-tag">الإصدار الحالي</span><span id="update-date">—</span></div><h3 id="update-title">PLAYNEX LIVE v1.1.0</h3><p id="update-notes">سيتم عرض ملاحظات أحدث إصدار عند جلب بيانات GitHub.</p><a id="update-link" href="https://github.com/ahmedwjhs-tech/p/releases" target="_blank" rel="noopener noreferrer">عرض جميع الإصدارات <span>←</span></a></div>
+        <div class="update-version" id="update-version">v1.1.0</div>
+      </div>
+      <p class="sync-note"><span class="sync-dot"></span><span id="sync-message">يتم التحقق من أحدث إصدار من GitHub تلقائياً.</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">PLAYNEX <b>LIVE</b></span></a><p>© <span id="year"></span> PLAYNEX LIVE. جميع الحقوق محفوظة.</p><a href="#home" class="back-top">العودة للأعلى ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
